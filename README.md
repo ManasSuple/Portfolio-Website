@@ -1,95 +1,117 @@
-# 💻 Manas Suple — Portfolio Website
+# Manas Suple — Portfolio Website
 
-Hey there 👋  
-I’m **Manas Suple**, a student and aspiring backend developer with a growing passion for design, AI, and building real-world projects.
-This is my personal **portfolio website**, built to showcase my projects, skills, certifications, and experiences.  
-It reflects my journey as a developer and designer, my learning mindset, and my passion for creating clean, functional digital experiences.
+A minimal, editorial single-page developer portfolio built with **Next.js 15 (App Router + Turbopack)**, **React 19**, **Tailwind CSS v4**, and **Lucide React**. Designed around a warm dot-grid canvas (`#F5F5F3`), crisp typography (`Plus Jakarta Sans` + `JetBrains Mono`), and tactile interactive sections.
 
 ---
 
-## 🧠 About the Website
+## Sections & Interactive Features
 
-I designed this site to highlight my growth — both technically and creatively.  
-It’s built using **Next.js** with a focus on **smooth animations, responsive layouts, and minimal UI**.
-
-Every section — from the hero text to project cards — represents a part of my journey in tech.
-
----
-
-## 🚀 Tech Stack
-- **Framework:** Next.js (React)
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **Icons:** Lucide Icons, Shadcn/UI Components
-- **UI Components:** shadcn/ui
-- **Deployment**: Vercel
+- **Floating Navbar (`Navbar.jsx`)** — Centered dark glass pill navigation on desktop with a responsive dropdown menu on mobile viewports.
+- **00 · Hero & About (`Hero.jsx`)** — Availability badge, location, editorial headline, bio, one-click email clipboard copy, GitHub link, and PDF resume viewer.
+- **01 · Tools & Execution Trace (`TechStackTrace.jsx`)** — Interactive CLI-inspired stack inspector across Backend & AI, Frontend & Design, Databases & Storage, and Cloud & Workflow, complete with collapsible steps and trace replay.
+- **02 · Roles & Experience (`ExperienceCarousel.jsx`)** — Horizontal snap-scrolling file-folder carousel (`DossierCarousel.jsx`) with scroll progress bar and arrow controls.
+- **03 · Education (`EducationCarousel.jsx`)** — Academic dossier carousel sharing the same file-folder layout for degrees, coursework, and milestones.
+- **04 · Featured Projects (`FeaturedProjects.jsx`)** — Textured project sleeves that expand into a detailed preview and system architecture breakdown drawer.
+- **05 · Certifications & Highlights (`BeyondCodeDeck.jsx`)** — Contrasting dark stage with an interactive 3D stacked card deck that supports click-to-cycle and fan-out grid views.
+- **Footer (`Footer.jsx`)** — Closing quote, live Mumbai (`Asia/Kolkata`) IST clock, social links, clipboard email copy, back-to-top anchor, and oversized kinetic wordmark.
 
 ---
 
-## ✨ Features
-- Fully responsive modern UI  
-- Animated hero and smooth transitions  
-- Dynamic project and certificate sections  
-- Minimal and fast with clean code  
-- Social links integrated for easy reach
-- Optimized image rendering using Next.js <Image> component
-- Modular structure for easy scalability and updates
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js `15.5.9` (App Router, Turbopack) |
+| UI Library | React `19.1.1` / React DOM `19.1.1` |
+| Styling | Tailwind CSS `4.3.3` (`@tailwindcss/postcss`), PostCSS, Autoprefixer |
+| Icons | `lucide-react` |
+| Fonts | `Plus Jakarta Sans` & `JetBrains Mono` via `next/font/google` |
 
 ---
 
-## ✨ Highlights
+## Project Structure
 
-- **Modern UI** built with Next.js + Tailwind CSS  
-- **Framer Motion** animations for subtle interactions  
-- **Dynamic certificate and project sections**  
-- **Fully responsive** across devices  
-- **Simple, authentic, and professional tone**
-
----
-
-## 💼 Key Sections
-
--Home: A dynamic landing page introducing me and my approach to building clean, smart, and scalable solutions.
--About: Highlights my background, education, and development journey.
--Projects: Showcases my selected works with direct links to GitHub repositories and live demos.
--Certificates: Displays certifications from platforms like Deloitte and Accenture Forage.
--Contact: Easy ways to connect with me via social media or email. 
-
----
-
-## 🖥 Check out the live version here:
-
-Check it out here 👇  
-🔗 **(https://manas-suple-portfolio-website.vercel.app/)**
-
----
-
-## 🎯 Purpose Behind It
-
-I didn’t want a flashy site — I wanted something that **feels real**.  
-A portfolio that shows what I can do **right now**, but also hints at **where I’m going**.
-
-This website is a live reflection of my growth:  
-> "I'm ready to learn, build, and take on new challenges — one project at a time."
-
----
-
-## 📬 Contact
-
-- **Email:** manassuple163@gmail.com  
-- **LinkedIn:** [linkedin.com/in/manassuple](https://linkedin.com/in/manassuple)  
-- **GitHub:** [github.com/ManasSuple](https://github.com/ManasSuple)
+```text
+Portfolio-Website-main/
+├── README.md
+└── my-app/
+    ├── package.json
+    ├── next.config.js
+    ├── postcss.config.js
+    ├── public/
+    │   ├── MANAS-RESUME-UPDATED.pdf
+    │   ├── portfolio.svg
+    │   └── images/
+    │       ├── articles/          # Certificate & credential images
+    │       ├── profile/
+    │       └── projects/          # Project preview screenshots
+    └── src/
+        ├── app/
+        │   ├── globals.css        # Tailwind v4 theme tokens & utilities
+        │   ├── layout.js          # Root layout, fonts & metadata
+        │   └── page.js            # Main portfolio page composition
+        ├── components/
+        │   ├── Navbar.jsx
+        │   ├── Hero.jsx
+        │   ├── TechStackTrace.jsx
+        │   ├── DossierCarousel.jsx
+        │   ├── ExperienceCarousel.jsx
+        │   ├── EducationCarousel.jsx
+        │   ├── FeaturedProjects.jsx
+        │   ├── BeyondCodeDeck.jsx
+        │   └── Footer.jsx
+        └── data/
+            └── portfolio.js       # Single source of truth for all content
+```
 
 ---
 
-## 🧭 Final Thoughts
+## Getting Started
 
-This portfolio is more than a website — it’s a statement of intent.  
-Every animation, every component, and every color choice is deliberate.  
-I’ll keep improving it as I continue to evolve as a developer.
+### Prerequisites
 
-> *Simple. Honest. Functional.*
+- **Node.js** `v20+` (tested on `v22.11.0`)
+- **npm**
+
+### Local Development
+
+```bash
+git clone <your-repo-url>
+cd my-app
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Available Scripts (run inside `my-app/`)
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the Next.js development server with Turbopack |
+| `npm run build` | Creates an optimized production build |
+| `npm run start` | Serves the production build |
+| `npm run lint` | Runs Next.js ESLint checks |
 
 ---
 
-© 2025 **Manas Suple** — All Rights Reserved.
+## Customizing Content
+
+All portfolio copy, links, tech stack layers, experience entries, education history, projects, and certificate cards are managed in one file:
+
+- [`my-app/src/data/portfolio.js`](my-app/src/data/portfolio.js)
+
+Static images and the resume PDF live in:
+
+- [`my-app/public/images/`](my-app/public/images/)
+- [`my-app/public/MANAS-RESUME-UPDATED.pdf`](my-app/public/MANAS-RESUME-UPDATED.pdf)
+
+---
+
+## Deployment
+
+The Next.js application lives in the `my-app/` subdirectory:
+
+1. Push changes to your GitHub repository.
+2. Import the repository in **Vercel** (or your hosting provider of choice) and set the **Root Directory** to `my-app`.
+3. Deploy using the default Next.js build settings (`npm run build`).
